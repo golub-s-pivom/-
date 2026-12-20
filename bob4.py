@@ -13,13 +13,14 @@ camera = pygame.Vector2(0, 0)
 
 
 class GameSprite(pygame.sprite.Sprite):
-    def __init__(self, sprite_image, sprite_x, sprite_y, sprite_speed, w, h):
+    def __init__(self, sprite_image, sprite_x, sprite_y, sprite_speed, w, h,hp):
         super().__init__()
         self.image = pygame.transform.scale(pygame.image.load(sprite_image), (w, h))
         self.speed = sprite_speed
         self.rect = self.image.get_rect()
         self.rect.x = sprite_x
         self.rect.y = sprite_y
+        self.hp = 30
 
     def reset(self, offset):
         window.blit(self.image, (self.rect.x - offset.x, self.rect.y - offset.y))
@@ -41,21 +42,16 @@ class Enemy(GameSprite):
         pass
 class Wall(GameSprite):
         def nichego(self):
-            pass  
-#class hit(GameSprite):
-    #def zone(player):
-        #keys = pygame.key.get_pressed()
-        #if keys[pygame.K_LEFT]:
-
+            pass   
+class Bulett(GameSprite):
+    keysb = pygame.key.get_pressed()
+    if keysb[pygame.K_left]: 
+        bullet = Bulett('пуля_лево', player.rect.centerx,player.rect.centery,20,30,90,10)
+    
         
-wall1 = Wall('Стена.png', 130,155,0,1690,5) 
-wall2 = Wall('Стена.png', 130,155,0,5,400)
-wall3 = Wall('Стена.png',130,547,0,791,5)
-wall4 = Wall('Стена.png',920,545,0,5,1220)
-wall5 = Wall('Стена.png',920,1750,0,895,5)
-wall6 = Wall('Стена.png',1817,170,0,5,1590)
-enemy = Enemy('враг.png', 700, 400, 10, 130,130)
-player = Player('Bob.png', 1300, 1500, 10, 130, 130)
+        
+enemy = Enemy('враг.png', 700, 400, 10, 130,130,30)
+player = Player('Bob.png', 1300, 1500, 10, 130, 130,30)
 
 game = True
 while game:
@@ -64,7 +60,7 @@ while game:
             game = False
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             game = False
-    
+            
     player.move()
 
     camera.x += (player.rect.centerx - win_width / 2 - camera.x) * 0.1
@@ -74,12 +70,6 @@ while game:
     window.blit(background, (-camera.x, -camera.y))
     player.reset(camera)
     enemy.reset(camera)
-    wall1.reset(camera)
-    wall2.reset(camera)
-    wall3.reset(camera)
-    wall4.reset(camera)
-    wall5.reset(camera)
-    wall6.reset(camera)
     pygame.display.update()
     clock.tick(60)
 
